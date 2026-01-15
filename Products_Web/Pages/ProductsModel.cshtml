@@ -1,0 +1,65 @@
+@page
+@model Products_Web.Pages.ProductsModel
+
+@{
+    ViewData["Title"] = "Каталог товарів";
+}
+
+<h1>Список товарів</h1>
+
+<table class="table table-striped table-bordered table-hover mt-4">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Назва</th>
+            <th>Категорія</th>
+            <th>Ціна</th>
+            <th>Кількість</th>
+            <th>Наявність</th>
+            <th>Знижка</th>
+            <th>Дата додавання</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model.ProductList)
+        {
+            <tr>
+                <td>@product.Id</td>
+                <td>@product.Name</td>
+                
+                <td>
+                    @switch (product.Category)
+                    {
+                        case ProductsModel.ProductCategory.Electronics:
+                            <span class="badge bg-primary">Електроніка</span>
+                            break;
+                        case ProductsModel.ProductCategory.Food:
+                            <span class="badge bg-success">Харчування</span>
+                            break;
+                        case ProductsModel.ProductCategory.Clothing:
+                            <span class="badge bg-info text-dark">Одяг</span>
+                            break;
+                        case ProductsModel.ProductCategory.Books:
+                            <span class="badge bg-warning text-dark">Книги</span>
+                            break;
+                        default:
+                            <span>Інше</span>
+                            break;
+                    }
+                </td>
+
+                <td>@product.Price.ToString("C")</td> <td>@product.Quantity шт.</td>
+                
+                <td>
+                    @(product.IsAvailable ? "Доступний" : "Недоступний")
+                </td>
+
+                <td>
+                    @(product.IsDiscounted ? "Є знижка" : "Немає знижки")
+                </td>
+
+                <td>@product.CreatedDate.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>
